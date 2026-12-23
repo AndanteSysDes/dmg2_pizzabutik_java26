@@ -16,6 +16,8 @@ public class StaffServer {
         StaffView view = new StaffView(scanner);
         StaffController controller = new StaffController(service, view);
 
+        controller.start();
+
     }
 
 }

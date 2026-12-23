@@ -3,8 +3,6 @@ package server.staff;
 import server.model.order.Order;
 import shared.OrderStatus;
 
-import java.io.InputStream;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -19,9 +17,12 @@ public class StaffView {
         System.out.println("Välkommen!");
     }
     public void showStaffMenu(){
+        System.out.println("\n" +
+                "++++++++++++++++++++++++++++++++++++++");
         System.out.println("Välj följande meny:\n" +
                 "1. Visa aktiva beställningar\n" +
-                "2. Ändra orderstatus\n"
+                "2. Ändra orderstatus\n" +
+                "0. Avsluta systemet\n"
         );
 
     }
@@ -42,7 +43,7 @@ public class StaffView {
         int input;
         while(true){
             System.out.print("Ange menynummer: ");
-            input = inputNumber(1, 2);
+            input = inputNumber(0, 2);
 
             if(input != -1){
                 break;

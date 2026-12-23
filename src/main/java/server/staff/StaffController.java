@@ -23,6 +23,7 @@ public class StaffController {
             view.showStaffMenu();
             int menuInput = view.promptStaffMenuNumber();
             switch(menuInput){
+                case 0 -> System.exit(0);
                 case 1 -> showActiveOrders();
                 case 2 -> updateOrderStatus();
                 default -> view.showMessage("Ogiltig val. Försök igen.");
@@ -31,6 +32,7 @@ public class StaffController {
 
         }
     }
+
     private void showActiveOrders(){
         // TODO OrderService need to implement getActiveOrders().
 //        List<Order> orders = OrderService.getActiveOrders();
@@ -62,18 +64,20 @@ public class StaffController {
                 OrderStatus latestStatus = view.promptOrderStatus();
 
                 if(latestStatus == null){
+                    System.out.println(" // TEST MODE : always it is canceled until we have concrete OrderStatus. ");
                     view.showMessage("Åtgärden har avbrutits");
                     return;
                 }
 
                 // TODO
 //                statusChanged = orderService.changeOrderStatus(orderId, latestStatus);
+                statusChanged = true;
+
                 if(statusChanged == true){
                     break;
                 }
 
                 view.showMessage("Det gick inte att ändra statusen. Försök igen.");
-
             } catch(IllegalStateException e){
                 view.showMessage("Ogiltig val. Försök igen.");
             }

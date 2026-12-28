@@ -1,4 +1,7 @@
 package shared;
 
-public record OrderItemDTO() {
-}
+public record OrderItemDTO(
+        int orderId,
+        OrderStatus orderStatus,
+        int quantity
+) {}

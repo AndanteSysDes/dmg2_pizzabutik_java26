@@ -29,6 +29,9 @@ public class ActiveOrderRepository {
     }
 
     public boolean changeOrderStatus(int orderId, OrderStatus status) {
+        if (status == null) {
+            return  false;
+        }
         Order order = orders.get(orderId);
         if (order == null) {
             return false;

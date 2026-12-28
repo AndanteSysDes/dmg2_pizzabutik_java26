@@ -13,6 +13,18 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+    public int getOrderId() {
+        return orderId;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
     public double calculatePrice() {
         return product.getPrice() * quantity;
     }

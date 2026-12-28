@@ -2,6 +2,7 @@ package server.model.order;
 
 import shared.OrderStatus;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -9,28 +10,32 @@ import java.util.stream.Collectors;
 public class Order {
     private final int id;
     private OrderStatus status;
-    private List<OrderItem> items;
+    private final List<OrderItem> items;
 
-    public Order(int id, OrderStatus status, List<OrderItem> items) {
+    public Order(int id) {
         this.id = id;
-        this.status = status;
-        this.items = items;
+        this.status = OrderStatus.ORDERED;
+        this.items = new ArrayList<>();
     }
 
     public int getId() {
         return id;
     }
 
-    synchronized public OrderStatus getStatus() {
+    public synchronized List<OrderItem> getItems() {
+        return List.copyOf(items);
+    }
+
+    public synchronized OrderStatus getStatus() {
         return status;
     }
 
-    public void addOrderItem(OrderItem item) {
+    public synchronized void addOrderItem(OrderItem item) {
         Objects.requireNonNull(item, "Order's item must not be null.");
         items.add(item);
     }
 
-    public double calculateTotalPrice() {
+    public synchronized double calculateTotalPrice() {
         double totalPrice = 0;
         for (OrderItem item : items) {
             totalPrice += item.calculatePrice();
@@ -38,7 +43,13 @@ public class Order {
         return totalPrice;
     }
 
-    synchronized public boolean changeStatus(OrderStatus newStatus) {
+    public synchronized boolean changeStatus(OrderStatus newStatus) {
+        if (newStatus == null || status == null) {
+            return false;
+        }
+        if (status == OrderStatus.COMPLETED || status == OrderStatus.CANCELLED) {
+            return false;
+        }
         if (newStatus.compareTo(status) < 0) {
             return false;
         }
@@ -47,7 +58,7 @@ public class Order {
     }
 
     @Override
-    synchronized public String toString() {
+    public synchronized String toString() {
         String formattedItems = (items ==  null || items.isEmpty())
                 ? " (none)"
                 : items.stream()

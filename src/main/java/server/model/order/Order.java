@@ -59,7 +59,7 @@ public class Order {
 
     @Override
     public synchronized String toString() {
-        String formattedItems = (items ==  null || items.isEmpty())
+        String formattedItems = items.isEmpty()
                 ? " (none)"
                 : items.stream()
                         .map(item -> " -" + item)

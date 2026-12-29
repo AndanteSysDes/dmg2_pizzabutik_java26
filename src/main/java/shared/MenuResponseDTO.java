@@ -1,11 +1,11 @@
 package shared;
 
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public record MenuResponseDTO(
         int menuId,
         String productName,
-        HashMap<ProductSize, Double> priceMap,
+        Map<ProductSize, Double> priceMap,
         List<String> ingredients
 ) {}

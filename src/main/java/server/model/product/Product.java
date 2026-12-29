@@ -3,7 +3,9 @@ package server.model.product;
 import shared.ProductSize;
 
 public interface Product {
-    String getName();
+
+    ProductMenu getType();
     double getPrice();
     ProductSize getSize();
+
 }

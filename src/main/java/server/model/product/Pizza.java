@@ -2,7 +2,9 @@ package server.model.product;
 
 import shared.ProductSize;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Pizza implements Product {
     private final ProductMenu type;
@@ -10,6 +12,15 @@ public class Pizza implements Product {
     private final double basePrice;
     private final List<Ingredient> ingredients;
     private final ProductSize size;
+
+    private static final Map<ProductSize, Integer> prices = new HashMap<>();
+
+    static {
+        prices.put(ProductSize.S,-10);
+        prices.put(ProductSize.M, 0);
+        prices.put(ProductSize.L,10);
+    }
+
 
     public Pizza(ProductMenu type, ProductSize size){
 
@@ -21,16 +32,14 @@ public class Pizza implements Product {
 
     }
 
-    public ProductMenu getType() {
-        return type;
-    }
+
     public List<Ingredient> getIngredients() {
         return ingredients;
     }
 
     @Override
-    public String getName() {
-        return name;
+    public ProductMenu getType() {
+        return type;
     }
 
     @Override
@@ -40,6 +49,7 @@ public class Pizza implements Product {
 
     @Override
     public double getPrice() {
-        return basePrice * size.getSizePrice();
+
+        return basePrice + prices.get(size);
     }
 }

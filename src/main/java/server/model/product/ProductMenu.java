@@ -1,5 +1,4 @@
 package server.model.product;
-
 import java.util.List;
 import static server.model.product.Ingredient.*;
 
@@ -17,15 +16,15 @@ public enum ProductMenu {
 
     FRENCH_FRIES(6, "Pommes", 35, true),
     COLA(7, "Cola", 25, true),
-    FANTA(8, "Fanta 33 cl", 20, true),
-    SPRITE(9, "Sprite 33 cl", 20, true),
-    WATER(10, "Vatten 33 cl", 15, true);
+    FANTA(8, "Fanta", 20, true),
+    SPRITE(9, "Sprite", 20, true),
+    WATER(10, "Vatten", 15, true);
 
 
     private final int menuId;
     private final String name;
-    private double basePrice;
-    private boolean extra;
+    private final double basePrice;
+    private final boolean extra;
     private final List<Ingredient> ingredients;
 
     ProductMenu(int menuId, String name, double basePrice, boolean extra, Ingredient... ingredients) {
@@ -54,6 +53,15 @@ public enum ProductMenu {
 
     public List<Ingredient> getIngredients() {
         return ingredients;
+    }
+
+    public static ProductMenu productMenuById(int menuId) {
+        for (ProductMenu product : ProductMenu.values()) {
+            if (product.menuId == menuId) {
+                return product;
+            }
+        }
+        throw new IllegalArgumentException("Ogiltigt menuId: " + menuId);
     }
 
 

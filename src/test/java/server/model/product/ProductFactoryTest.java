@@ -23,10 +23,10 @@ class ProductFactoryTest {
 
     @Test
     void testGetProductByMenuId() {
-        Product product = productFactory.getProductFromId(1, ProductSize.S);
+        Product product = productFactory.getProduct(1, ProductSize.S);
 
         assertInstanceOf(Pizza.class, product);
-        assertEquals("Margherita", product.getName());
+        assertEquals(ProductMenu.MARGHERITA, product.getType());
     }
 
 

@@ -11,13 +11,13 @@ class PizzaTest {
     void testGetName() {
         Pizza pizza = new Pizza(ProductMenu.MARGHERITA, ProductSize.S);
 
-        assertEquals("Margherita", pizza.getName());
+        assertEquals(ProductMenu.MARGHERITA, pizza.getType());
     }
 
     @Test
     void testGetPrice() {
        Pizza pizza = new Pizza(ProductMenu.MARGHERITA, ProductSize.S);
-       assertEquals(95.0, pizza.getPrice());
+       assertEquals(85.0, pizza.getPrice());
 
     }
 

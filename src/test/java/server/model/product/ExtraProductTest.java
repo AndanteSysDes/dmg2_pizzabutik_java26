@@ -11,14 +11,14 @@ class ExtraProductTest {
     void testGetName() {
         ExtraProduct product = new ExtraProduct(ProductMenu.COLA, ProductSize.S);
 
-        assertEquals("Cola", product.getName());
+        assertEquals(ProductMenu.COLA, product.getType());
     }
 
     @Test
     void testGetPrice() {
         ExtraProduct product = new ExtraProduct(ProductMenu.COLA, ProductSize.S);
 
-        assertEquals(25.0, product.getPrice());
+        assertEquals(15.0, product.getPrice());
     }
 
     @Test

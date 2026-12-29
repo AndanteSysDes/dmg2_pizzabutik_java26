@@ -24,6 +24,13 @@ public class ActiveOrderRepository {
         orders.remove(orderId);
     }
 
+    public void deleteOrder(Order order) {
+        if (order == null) {
+            return;
+        }
+        orders.remove(order.getId(), order);
+    }
+
     public Order findOrder(int orderId) {
         return orders.get(orderId);
     }

@@ -11,6 +11,7 @@ public class Order {
     private final int id;
     private OrderStatus status;
     private final List<OrderItem> items;
+    //add date?
 
     public Order(int id) {
         this.id = id;

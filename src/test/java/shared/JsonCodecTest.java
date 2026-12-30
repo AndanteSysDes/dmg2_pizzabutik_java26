@@ -49,10 +49,10 @@ class JsonCodecTest {
 
     @Test
     void deserializeToOrderItemDTO() {
-        testJson = "{\"orderId\":123,\"orderStatus\":\"READY\",\"quantity\":1}";
+        testJson = "{\"menuId\":123,\"productSize\":\"M\",\"quantity\":1}";
         OrderItemDTO deserialize = jsonCodec.deserialize(testJson, OrderItemDTO.class);
-        assertEquals(deserialize.orderId(), 123);
-        assertEquals(deserialize.orderStatus(), OrderStatus.READY);
+        assertEquals(deserialize.menuId(), 123);
+        assertEquals(deserialize.productSize(), ProductSize.M);
         assertEquals(deserialize.quantity(), 1);
     }
 

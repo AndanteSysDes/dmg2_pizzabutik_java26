@@ -1,7 +1,7 @@
 package shared;
 
 public record OrderItemDTO(
-        int orderId,
-        OrderStatus orderStatus,
+        int menuId,
+        ProductSize productSize,
         int quantity
 ) {}

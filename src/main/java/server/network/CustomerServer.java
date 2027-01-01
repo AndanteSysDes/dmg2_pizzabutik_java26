@@ -14,13 +14,15 @@ public class CustomerServer {
     public static void main(String[] args) {
 
         ExecutorService pool = Executors.newFixedThreadPool(10);
+        // TODO : want to discuss. It's better to have just one OrderService instance. maybe?
+        OrderService orderService = new OrderService();
 
         try (ServerSocket server = new ServerSocket(PORT)) {
             System.out.println("Server started on port " + PORT);
 
             while (true) {
                 Socket clientSocket = server.accept();
-                OrderService orderService = new OrderService();
+//                OrderService orderService = new OrderService();
                 OrderRequestHandler handler = new OrderRequestHandler(clientSocket, orderService);
                 pool.execute(handler);
 

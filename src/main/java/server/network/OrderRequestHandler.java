@@ -67,12 +67,11 @@ public class OrderRequestHandler implements Runnable {
         }
     }
 
-    // TODO These methods should be private.
     // TODO Doc add
     private Protocol getProtocol(JsonNode node){
         Protocol protocol;
         try {
-            protocol = Protocol.valueOf(node.get("protocol").asText());
+            protocol = Protocol.valueOf(node.get("protocol").asString());
             return protocol;
         } catch (IllegalArgumentException e) {
             return null;
@@ -106,14 +105,14 @@ public class OrderRequestHandler implements Runnable {
         return response;
     }
 
-    private List<MenuResponseDTO> handleMenuRequest(){
+    public List<MenuResponseDTO> handleMenuRequest(){
         if(menuCache == null) {
             menuCache = new CopyOnWriteArrayList<>(orderService.getMenu());
         }
         return menuCache;
     }
 
-    private OrderResponseDTO handleCreateOrder(OrderRequestDTO request){
+    public OrderResponseDTO handleCreateOrder(OrderRequestDTO request){
         String successMessage = "Order created successfully";
         String errorMessage;
         Order order;
@@ -158,7 +157,7 @@ public class OrderRequestHandler implements Runnable {
 
     }
 
-    private List<OrderResponseDTO> handleActiveOrdersRequest(){
+    public List<OrderResponseDTO> handleActiveOrdersRequest(){
         // TODO I'd like to have a dedicated DTO.
         List<OrderResponseDTO> response = new ArrayList<>();
         List<Order> activeOrders = orderService.getActiveOrders();
